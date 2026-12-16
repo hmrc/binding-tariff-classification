@@ -5,6 +5,7 @@ val appName = "binding-tariff-classification"
 
 ThisBuild / majorVersion := 0
 ThisBuild / scalaVersion := "3.6.3"
+ThisBuild / dependencyOverrides ++= AppDependencies.overrides
 
 lazy val microservice = (project in file("."))
   .enablePlugins(PlayScala, SbtDistributablesPlugin)

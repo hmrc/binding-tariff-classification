@@ -1,9 +1,10 @@
 import sbt.*
 
 object AppDependencies {
-  private lazy val mongoHmrcVersion = "2.14.0"
-  private lazy val bootstrapVersion = "10.9.0"
+  private lazy val mongoHmrcVersion = "2.15.0"
+  private lazy val bootstrapVersion = "10.10.0"
   private lazy val pekkoVersion     = "1.4.0"
+  private lazy val logbackVersion   = "1.6.8"
 
   lazy val compile: Seq[ModuleID] = Seq(
     "uk.gov.hmrc"                  %% "bootstrap-backend-play-30"   % bootstrapVersion,
@@ -22,6 +23,13 @@ object AppDependencies {
     "uk.gov.hmrc.mongo" %% "hmrc-mongo-test-play-30" % mongoHmrcVersion,
     "org.apache.pekko"  %% "pekko-http-testkit"      % "1.3.0"
   ).map(_ % Test)
+
+  // Temporary overrides to address CVE-2026-104721.
+  // Remove once Play/Bootstrap includes patched Logback dependencies.
+  val overrides: Seq[ModuleID] = Seq(
+    "ch.qos.logback" % "logback-classic" % logbackVersion,
+    "ch.qos.logback" % "logback-core"    % logbackVersion
+  )
 
   def apply(): Seq[ModuleID] = compile ++ test
 }
