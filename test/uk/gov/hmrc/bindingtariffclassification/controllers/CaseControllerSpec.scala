@@ -144,6 +144,8 @@ class CaseControllerSpec extends BaseSpec with BeforeAndAfterEach {
       val result = controller.create()(fakeRequest.withBody(toJson(body))).futureValue
 
       result.header.status shouldBe BAD_REQUEST
+      contentAsJson(result)
+        .toString() shouldBe """{"code":"INVALID_REQUEST_PAYLOAD","message":{"obj":[{"msg":["error.expected.jsobject"],"args":[]}]}}"""
     }
 
     "return 500 when an error occurred" in {
